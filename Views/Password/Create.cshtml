@@ -1,0 +1,197 @@
+﻿@model CipherVault.ViewModels.PasswordViewModel
+
+@{
+    ViewData["Title"] = "Add Password";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>
+                <i class="bi bi-plus-circle"></i>
+                Add New Password
+            </h3>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <!-- Website -->
+                <div class="mb-3">
+
+                    <label asp-for="Website" class="form-label"></label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-globe"></i>
+                        </span>
+
+                        <input asp-for="Website"
+                               class="form-control"
+                               placeholder="Enter Website Name" />
+
+                    </div>
+
+                </div>
+
+                <!-- Username -->
+                <div class="mb-3">
+
+                    <label asp-for="Username" class="form-label"></label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-person"></i>
+                        </span>
+
+                        <input asp-for="Username"
+                               class="form-control"
+                               placeholder="Enter Username" />
+
+                    </div>
+
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+
+                    <label asp-for="Password" class="form-label"></label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-lock"></i>
+                        </span>
+
+                        <input asp-for="Password"
+                               type="password"
+                               class="form-control"
+                               id="passwordBox"
+                               placeholder="Enter Password" />
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="togglePassword()"
+                                title="Show / Hide Password">
+
+                            <i class="bi bi-eye"></i>
+
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-outline-primary"
+                                onclick="generatePassword()"
+                                title="Generate Password">
+
+                            <i class="bi bi-magic"></i>
+
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-outline-success"
+                                id="copyButton"
+                                onclick="copyPassword()"
+                                title="Copy Password">
+
+                            <i class="bi bi-clipboard"></i>
+
+                        </button>
+
+                    </div>
+
+                    <!-- Password Strength -->
+                    <div class="mt-3" style="max-width:260px;">
+
+                        <div class="progress" style="height:8px;">
+
+                            <div id="strengthBar"
+                                 class="progress-bar"
+                                 style="width:0%">
+                            </div>
+
+                        </div>
+
+                        <small id="strengthText"
+                               class="fw-bold mt-2 d-block">
+
+                            Password Strength
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+
+                    <label asp-for="CategoryId" class="form-label"></label>
+
+                    <select asp-for="CategoryId"
+                            asp-items="Model.Categories"
+                            class="form-select">
+
+                        <option value="">-- Select Category --</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Notes -->
+                <div class="mb-3">
+
+                    <label asp-for="Notes" class="form-label"></label>
+
+                    <textarea asp-for="Notes"
+                              rows="4"
+                              class="form-control"
+                              placeholder="Additional Notes"></textarea>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-between">
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Back
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        <i class="bi bi-floppy"></i>
+
+                        Save Password
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="~/js/password.js"></script>
+}
